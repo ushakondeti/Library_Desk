@@ -1,8 +1,23 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="LibraryDesk", version="1.0.0")
+from contextlib import asynccontextmanager
+from app import models
+from app.database import Base, engine
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(engine)
+    yield
+
+app = FastAPI(title="LibraryDesk", version="1.0.0",lifespan=lifespan)
 
 @app.get("/health")
 def health():
-    return{"Status" : "Ok"}
+    return{"status": "ok"}
+
+
+
+
+
+
               
