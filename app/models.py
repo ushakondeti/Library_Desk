@@ -25,8 +25,8 @@ class Book(Base):
 
 class Loan(Base):
     __tablename__ = "loans"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), index=True)
+    id: Mapped[int] = mapped_column(primary_key=True)   
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)     
     book_id: Mapped[int] = mapped_column(ForeignKey("books.id"), index=True)
     borrowed_on: Mapped[date]
     due_on: Mapped[date]

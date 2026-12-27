@@ -23,7 +23,7 @@ class Token(BaseModel):
 #-----------Books-----------
 class BookCreate(BaseModel):
     title: str = Field(min_length=1,max_length=200)
-    author: str = Field(min_length==1, max_length=120)
+    author: str = Field(min_length=1, max_length=120)
     isbn: str = Field(min_length=10, max_length=13)
     copies_total: int = Field(ge=1, le=100)
 

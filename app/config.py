@@ -1,8 +1,8 @@
-from pydantic_settings import BaseSettings,SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./library.db"
-    secret_key: str
+    secret_key: str #no default: the app refuses to start without it
     access_token_minutes: int = 60
     loan_days: int = 14
     max_active_loans: int = 3
