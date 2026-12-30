@@ -1,6 +1,6 @@
 from sqlalchemy import select
 from app.config import settings
-from app.database import Base, SessionLocal,engine
+from app.database import SessionLocal
 from app.models import Book,User
 from app.security import hash_password
 
@@ -14,7 +14,7 @@ Books = [
 ]
 
 def run() -> None:
-    Base.metadata.create_all(engine)
+    
     with SessionLocal() as db:
         if not db.scalar(select(User).where(User.email == settings.librarian_email)):
             db.add(User(name="Head librarian",
