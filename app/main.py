@@ -2,7 +2,6 @@ import logging
 from fastapi import FastAPI
 from app.routers import auth, books, loans
 logging.basicConfig(level=logging.INFO)
-
 from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="LibraryDesk", version="1.0.0")
